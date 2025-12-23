@@ -38,10 +38,10 @@ export default function Landing() {
           }}
         />
         
-        {/* Stage 1: Humble beginning (0-30% scroll) */}
+        {/* Stage 1: Humble beginning (0-35% scroll) */}
         <div 
           className="absolute inset-0 opacity-0 transition-opacity duration-500"
-          style={{ opacity: Math.max(0, Math.min(1, 1 - scrollProgress * 3.5)) }}
+          style={{ opacity: Math.max(0, Math.min(1, scrollProgress / 0.05, 1 - Math.max(0, (scrollProgress - 0.3) / 0.05))) }}
         >
           <svg viewBox="0 0 1000 1000" className="w-full h-full">
             {/* Simple house outline */}
@@ -56,10 +56,10 @@ export default function Landing() {
           </svg>
         </div>
 
-        {/* Stage 2: Learning phase (20-50% scroll) */}
+        {/* Stage 2: Learning phase (20-60% scroll) */}
         <div 
           className="absolute inset-0 opacity-0 transition-opacity duration-500"
-          style={{ opacity: Math.max(0, Math.min(1, (scrollProgress - 0.15) * 3, 1 - (scrollProgress - 0.5) * 3)) }}
+          style={{ opacity: Math.max(0, Math.min(1, (scrollProgress - 0.2) / 0.1, 1 - Math.max(0, (scrollProgress - 0.55) / 0.1))) }}
         >
           <svg viewBox="0 0 1000 1000" className="w-full h-full">
             {/* Building/institution */}
@@ -77,10 +77,10 @@ export default function Landing() {
           </svg>
         </div>
 
-        {/* Stage 3: Gaining experience (40-70% scroll) */}
+        {/* Stage 3: Gaining experience (45-80% scroll) */}
         <div 
           className="absolute inset-0 opacity-0 transition-opacity duration-500"
-          style={{ opacity: Math.max(0, Math.min(1, (scrollProgress - 0.35) * 3, 1 - (scrollProgress - 0.7) * 3)) }}
+          style={{ opacity: Math.max(0, Math.min(1, (scrollProgress - 0.45) / 0.1, 1 - Math.max(0, (scrollProgress - 0.75) / 0.1))) }}
         >
           <svg viewBox="0 0 1000 1000" className="w-full h-full">
             {/* Modern office building */}
@@ -102,10 +102,10 @@ export default function Landing() {
           </svg>
         </div>
 
-        {/* Stage 4: Success (60-100% scroll) */}
+        {/* Stage 4: Success (65-100% scroll) */}
         <div 
           className="absolute inset-0 opacity-0 transition-opacity duration-500"
-          style={{ opacity: Math.max(0, Math.min(1, (scrollProgress - 0.55) * 2.5)) }}
+          style={{ opacity: Math.max(0, Math.min(1, (scrollProgress - 0.65) / 0.1)) }}
         >
           <svg viewBox="0 0 1000 1000" className="w-full h-full">
             {/* Skyscraper */}
