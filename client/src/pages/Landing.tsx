@@ -24,7 +24,7 @@ export default function Landing() {
   if (user) return <Redirect to="/" />;
 
   return (
-    <div className="relative min-h-screen bg-background text-foreground font-sans selection:bg-primary/20 overflow-hidden">
+    <div className="relative min-h-screen text-foreground font-sans selection:bg-primary/20 overflow-hidden">
       {/* Animated progression background */}
       <div className="fixed inset-0 -z-20 overflow-hidden">
         {/* Background gradient that transitions with scroll */}
