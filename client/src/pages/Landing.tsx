@@ -1,20 +1,139 @@
 import { useAuth } from "@/hooks/use-auth";
 import { Button } from "@/components/ui/button";
 import { Redirect } from "wouter";
-import { ArrowRight, CheckCircle2, Trophy, Users, Zap, Code2, TrendingUp } from "lucide-react";
+import { ArrowRight, CheckCircle2, Trophy, Users } from "lucide-react";
+import { useEffect, useState } from "react";
 
 export default function Landing() {
   const { user, isLoading } = useAuth();
+  const [scrollProgress, setScrollProgress] = useState(0);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const scrolled = window.scrollY;
+      const progress = scrollHeight > 0 ? scrolled / scrollHeight : 0;
+      setScrollProgress(Math.min(progress, 1));
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   if (isLoading) return <div className="min-h-screen grid place-items-center">Loading...</div>;
   if (user) return <Redirect to="/" />;
 
   return (
     <div className="relative min-h-screen bg-background text-foreground font-sans selection:bg-primary/20 overflow-hidden">
-      {/* Animated background elements */}
+      {/* Animated progression background */}
       <div className="fixed inset-0 -z-20 overflow-hidden">
-        <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-primary/5 rounded-full blur-3xl animate-pulse" />
-        <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-accent/5 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '2s' }} />
+        {/* Background gradient that transitions with scroll */}
+        <div 
+          className="absolute inset-0 transition-all duration-300"
+          style={{
+            background: `linear-gradient(135deg, 
+              hsl(220, 90%, ${50 + scrollProgress * 10}%) 0%, 
+              hsl(200, 85%, ${45 + scrollProgress * 15}%) 100%)`
+          }}
+        />
+        
+        {/* Stage 1: Humble beginning (0-25% scroll) */}
+        <div 
+          className="absolute inset-0 opacity-0 transition-opacity duration-500"
+          style={{ opacity: Math.max(0, 1 - scrollProgress * 4) }}
+        >
+          <svg viewBox="0 0 1000 1000" className="w-full h-full">
+            {/* Simple house outline */}
+            <rect x="300" y="400" width="400" height="300" fill="none" stroke="white" strokeWidth="8" opacity="0.3" />
+            <polygon points="300,400 500,250 700,400" fill="none" stroke="white" strokeWidth="8" opacity="0.3" />
+            {/* Door */}
+            <rect x="450" y="500" width="100" height="200" fill="none" stroke="white" strokeWidth="6" opacity="0.3" />
+            {/* Person - young, humble */}
+            <circle cx="500" cy="300" r="30" fill="white" opacity="0.4" />
+            <rect x="480" y="335" width="40" height="80" fill="white" opacity="0.3" />
+            <text x="500" y="700" fontSize="48" fill="white" opacity="0.5" textAnchor="middle" fontWeight="bold">Starting Point</text>
+          </svg>
+        </div>
+
+        {/* Stage 2: Learning phase (25-50% scroll) */}
+        <div 
+          className="absolute inset-0 opacity-0 transition-opacity duration-500"
+          style={{ opacity: Math.max(0, Math.min(1, (scrollProgress - 0.25) * 4)) }}
+        >
+          <svg viewBox="0 0 1000 1000" className="w-full h-full">
+            {/* Building/institution */}
+            <rect x="200" y="300" width="600" height="500" fill="none" stroke="white" strokeWidth="8" opacity="0.4" />
+            {/* Multiple windows */}
+            {[0, 1, 2, 3, 4].map(col => [0, 1, 2].map(row => (
+              <rect key={`${col}-${row}`} x={220 + col * 140} y={320 + row * 120} width="60" height="60" fill="white" opacity="0.3" />
+            )))}
+            {/* Person studying */}
+            <circle cx="400" cy="280" r="35" fill="white" opacity="0.5" />
+            <rect x="375" y="320" width="50" height="100" fill="white" opacity="0.4" />
+            {/* Books/learning materials */}
+            <rect x="450" y="280" width="30" height="80" fill="white" opacity="0.3" />
+            <text x="500" y="900" fontSize="48" fill="white" opacity="0.6" textAnchor="middle" fontWeight="bold">Learning & Growing</text>
+          </svg>
+        </div>
+
+        {/* Stage 3: Gaining experience (50-75% scroll) */}
+        <div 
+          className="absolute inset-0 opacity-0 transition-opacity duration-500"
+          style={{ opacity: Math.max(0, Math.min(1, (scrollProgress - 0.5) * 4)) }}
+        >
+          <svg viewBox="0 0 1000 1000" className="w-full h-full">
+            {/* Modern office building */}
+            <rect x="150" y="250" width="700" height="550" fill="none" stroke="white" strokeWidth="10" opacity="0.5" />
+            {/* Multiple floors */}
+            {[0, 1, 2, 3, 4].map(floor => (
+              <line key={`floor-${floor}`} x1="150" y1={320 + floor * 110} x2="850" y2={320 + floor * 110} stroke="white" strokeWidth="4" opacity="0.3" />
+            ))}
+            {/* Windows lit up */}
+            {[0, 1, 2, 3, 4, 5].map(col => [0, 1, 2, 3, 4].map(row => (
+              <rect key={`window-${col}-${row}`} x={170 + col * 110} y={270 + row * 100} width="50" height="50" fill="white" opacity="0.4" />
+            )))}
+            {/* Person in professional stance */}
+            <circle cx="500" cy="180" r="40" fill="white" opacity="0.6" />
+            <rect x="470" y="225" width="60" height="110" fill="white" opacity="0.5" />
+            {/* Briefcase */}
+            <rect x="445" y="340" width="40" height="30" fill="white" opacity="0.4" />
+            <text x="500" y="900" fontSize="48" fill="white" opacity="0.7" textAnchor="middle" fontWeight="bold">Professional Journey</text>
+          </svg>
+        </div>
+
+        {/* Stage 4: Success (75-100% scroll) */}
+        <div 
+          className="absolute inset-0 opacity-0 transition-opacity duration-500"
+          style={{ opacity: Math.max(0, Math.min(1, (scrollProgress - 0.75) * 4)) }}
+        >
+          <svg viewBox="0 0 1000 1000" className="w-full h-full">
+            {/* Skyscraper */}
+            <rect x="100" y="150" width="800" height="650" fill="none" stroke="white" strokeWidth="12" opacity="0.6" />
+            {/* Many lit windows */}
+            {[0, 1, 2, 3, 4, 5, 6].map(col => [0, 1, 2, 3, 4, 5].map(row => (
+              <rect key={`skyrise-${col}-${row}`} x={120 + col * 110} y={170 + row * 100} width="60" height="60" fill="white" opacity="0.5" />
+            )))}
+            {/* Executive at the top */}
+            <circle cx="500" cy="120" r="45" fill="white" opacity="0.7" />
+            {/* Head */}
+            <ellipse cx="500" cy="115" rx="45" ry="35" fill="white" opacity="0.7" />
+            {/* Professional suit */}
+            <rect x="465" y="160" width="70" height="130" fill="white" opacity="0.6" />
+            {/* Tie */}
+            <polygon points="500,160 495,200 505,200" fill="white" opacity="0.5" />
+            {/* Briefcase/success symbol */}
+            <rect x="435" y="295" width="55" height="40" fill="white" opacity="0.5" />
+            {/* Hand holding briefcase */}
+            <circle cx="430" cy="305" r="12" fill="white" opacity="0.6" />
+            {/* Success halo */}
+            <circle cx="500" cy="130" r="80" fill="none" stroke="white" strokeWidth="4" opacity="0.4" />
+            <text x="500" y="900" fontSize="48" fill="white" opacity="0.8" textAnchor="middle" fontWeight="bold">Employed & Thriving</text>
+          </svg>
+        </div>
+
+        {/* Floating orbs that pulse */}
+        <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-primary/5 rounded-full blur-3xl animate-pulse" style={{ opacity: 1 - scrollProgress * 0.5 }} />
+        <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-accent/5 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '2s', opacity: 1 - scrollProgress * 0.3 }} />
       </div>
 
       {/* Navigation */}
@@ -116,26 +235,6 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* Stats Section */}
-      <section className="relative py-20 px-6 border-t border-border/20">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid md:grid-cols-4 gap-6">
-            {[
-              { number: "500+", label: "Active Candidates" },
-              { number: "50+", label: "Institutional Partners" },
-              { number: "95%", label: "Success Rate" },
-              { number: "12 weeks", label: "Avg. to Employment" }
-            ].map((stat, i) => (
-              <div key={i} className="glass rounded-xl p-8 text-center group hover:bg-white/20 transition-all duration-300">
-                <p className="font-display font-bold text-4xl md:text-5xl bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent mb-2 group-hover:scale-105 transition-transform">
-                  {stat.number}
-                </p>
-                <p className="text-muted-foreground font-medium">{stat.label}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* CTA Section */}
       <section className="relative py-24 px-6 border-t border-border/20">
