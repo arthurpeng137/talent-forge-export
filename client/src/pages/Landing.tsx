@@ -93,11 +93,6 @@ export default function Landing() {
             {[0, 1, 2, 3, 4, 5].map(col => [0, 1, 2, 3, 4].map(row => (
               <rect key={`window-${col}-${row}`} x={170 + col * 110} y={270 + row * 100} width="50" height="50" fill="white" opacity="0.4" />
             )))}
-            {/* Person in professional stance */}
-            <circle cx="500" cy="180" r="40" fill="white" opacity="0.6" />
-            <rect x="470" y="225" width="60" height="110" fill="white" opacity="0.5" />
-            {/* Briefcase */}
-            <rect x="445" y="340" width="40" height="30" fill="white" opacity="0.4" />
             <text x="500" y="900" fontSize="48" fill="white" opacity="0.7" textAnchor="middle" fontWeight="bold">Professional Journey</text>
           </svg>
         </div>
@@ -114,20 +109,6 @@ export default function Landing() {
             {[0, 1, 2, 3, 4, 5, 6].map(col => [0, 1, 2, 3, 4, 5].map(row => (
               <rect key={`skyrise-${col}-${row}`} x={120 + col * 110} y={170 + row * 100} width="60" height="60" fill="white" opacity="0.5" />
             )))}
-            {/* Executive at the top */}
-            <circle cx="500" cy="120" r="45" fill="white" opacity="0.7" />
-            {/* Head */}
-            <ellipse cx="500" cy="115" rx="45" ry="35" fill="white" opacity="0.7" />
-            {/* Professional suit */}
-            <rect x="465" y="160" width="70" height="130" fill="white" opacity="0.6" />
-            {/* Tie */}
-            <polygon points="500,160 495,200 505,200" fill="white" opacity="0.5" />
-            {/* Briefcase/success symbol */}
-            <rect x="435" y="295" width="55" height="40" fill="white" opacity="0.5" />
-            {/* Hand holding briefcase */}
-            <circle cx="430" cy="305" r="12" fill="white" opacity="0.6" />
-            {/* Success halo */}
-            <circle cx="500" cy="130" r="80" fill="none" stroke="white" strokeWidth="4" opacity="0.4" />
             <text x="500" y="900" fontSize="48" fill="white" opacity="0.8" textAnchor="middle" fontWeight="bold">Employed & Thriving</text>
           </svg>
         </div>
