@@ -27,20 +27,21 @@ export default function Landing() {
     <div className="relative min-h-[400vh] text-white font-sans selection:bg-primary/20 overflow-hidden">
       {/* Animated progression background */}
       <div className="fixed inset-0 -z-20 overflow-hidden">
-        {/* Background gradient that transitions with scroll */}
+        {/* Background gradient that transitions with scroll - multi-color high-tech */}
         <div 
           className="absolute inset-0 transition-all duration-300"
           style={{
             background: `linear-gradient(135deg, 
-              hsl(220, 90%, ${50 + scrollProgress * 10}%) 0%, 
-              hsl(200, 85%, ${45 + scrollProgress * 15}%) 100%)`
+              hsl(${220 + scrollProgress * 30}, 85%, ${48 + scrollProgress * 8}%) 0%,
+              hsl(${200 + scrollProgress * 50}, 80%, ${44 + scrollProgress * 10}%) 50%,
+              hsl(${260 - scrollProgress * 20}, 75%, ${50 + scrollProgress * 5}%) 100%)`
           }}
         />
         
-        {/* Stage 1: Humble beginning (0-25% scroll) */}
+        {/* Stage 1: Humble beginning (0-30% scroll) */}
         <div 
           className="absolute inset-0 opacity-0 transition-opacity duration-500"
-          style={{ opacity: Math.max(0, 1 - scrollProgress * 4) }}
+          style={{ opacity: Math.max(0, Math.min(1, 1 - scrollProgress * 3.5)) }}
         >
           <svg viewBox="0 0 1000 1000" className="w-full h-full">
             {/* Simple house outline */}
@@ -55,10 +56,10 @@ export default function Landing() {
           </svg>
         </div>
 
-        {/* Stage 2: Learning phase (25-50% scroll) */}
+        {/* Stage 2: Learning phase (20-50% scroll) */}
         <div 
           className="absolute inset-0 opacity-0 transition-opacity duration-500"
-          style={{ opacity: Math.max(0, Math.min(1, (scrollProgress - 0.25) * 4)) }}
+          style={{ opacity: Math.max(0, Math.min(1, (scrollProgress - 0.15) * 3, 1 - (scrollProgress - 0.5) * 3)) }}
         >
           <svg viewBox="0 0 1000 1000" className="w-full h-full">
             {/* Building/institution */}
@@ -76,10 +77,10 @@ export default function Landing() {
           </svg>
         </div>
 
-        {/* Stage 3: Gaining experience (50-75% scroll) */}
+        {/* Stage 3: Gaining experience (40-70% scroll) */}
         <div 
           className="absolute inset-0 opacity-0 transition-opacity duration-500"
-          style={{ opacity: Math.max(0, Math.min(1, (scrollProgress - 0.5) * 4)) }}
+          style={{ opacity: Math.max(0, Math.min(1, (scrollProgress - 0.35) * 3, 1 - (scrollProgress - 0.7) * 3)) }}
         >
           <svg viewBox="0 0 1000 1000" className="w-full h-full">
             {/* Modern office building */}
@@ -101,10 +102,10 @@ export default function Landing() {
           </svg>
         </div>
 
-        {/* Stage 4: Success (75-100% scroll) */}
+        {/* Stage 4: Success (60-100% scroll) */}
         <div 
           className="absolute inset-0 opacity-0 transition-opacity duration-500"
-          style={{ opacity: Math.max(0, Math.min(1, (scrollProgress - 0.75) * 4)) }}
+          style={{ opacity: Math.max(0, Math.min(1, (scrollProgress - 0.55) * 2.5)) }}
         >
           <svg viewBox="0 0 1000 1000" className="w-full h-full">
             {/* Skyscraper */}
