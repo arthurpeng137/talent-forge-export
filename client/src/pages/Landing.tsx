@@ -42,143 +42,129 @@ export default function Landing() {
         <div className="absolute inset-0 flex items-center justify-center">
           <svg viewBox="0 0 1000 1000" className="w-full h-full">
             {/* STEM - grows from scroll 0 */}
-            <line 
-              x1="500" 
-              y1={Math.max(650, 500 - scrollProgress * 150)}
-              x2="500" 
-              y2="950" 
-              stroke="white" 
-              strokeWidth={Math.max(1, 2 + scrollProgress * 3)}
+            <path
+              d={`M 500 ${Math.max(600, 500 - scrollProgress * 150)} Q 495 ${Math.max(750, 500 - scrollProgress * 150) + 100} 500 950`}
+              stroke="white"
+              strokeWidth={Math.max(2, 3 + scrollProgress * 2)}
+              fill="none"
               opacity={Math.min(0.5, scrollProgress * 2)}
             />
             
             {/* LEAVES - appear after stem grows (0.15+) */}
             {scrollProgress > 0.15 && (
               <>
-                <ellipse 
-                  cx={420 - (scrollProgress - 0.15) / 0.85 * 50} 
-                  cy={700 + (scrollProgress - 0.15) / 0.85 * 50} 
-                  rx={Math.max(5, (scrollProgress - 0.15) / 0.85 * 40)} 
-                  ry={Math.max(10, (scrollProgress - 0.15) / 0.85 * 70)} 
+                <path
+                  d={`M 450 ${700 + (scrollProgress - 0.15) / 0.85 * 50} Q ${420 - (scrollProgress - 0.15) / 0.85 * 60} ${680 + (scrollProgress - 0.15) / 0.85 * 40} ${430 - (scrollProgress - 0.15) / 0.85 * 40} ${750 + (scrollProgress - 0.15) / 0.85 * 50}`}
+                  stroke="white"
+                  strokeWidth={1.5 + (scrollProgress - 0.15) / 0.85}
                   fill="none"
-                  stroke="white" 
-                  strokeWidth={1.5 + (scrollProgress - 0.15) / 0.85 * 1.5}
-                  opacity={Math.min(0.4, (scrollProgress - 0.15) / 0.85 * 0.8)}
-                  transform={`rotate(-40 420 750)`}
+                  opacity={Math.min(0.35, (scrollProgress - 0.15) / 0.85 * 0.7)}
+                  strokeLinecap="round"
                 />
-                <ellipse 
-                  cx={580 + (scrollProgress - 0.15) / 0.85 * 50} 
-                  cy={700 + (scrollProgress - 0.15) / 0.85 * 50} 
-                  rx={Math.max(5, (scrollProgress - 0.15) / 0.85 * 40)} 
-                  ry={Math.max(10, (scrollProgress - 0.15) / 0.85 * 70)} 
+                <path
+                  d={`M 550 ${700 + (scrollProgress - 0.15) / 0.85 * 50} Q ${580 + (scrollProgress - 0.15) / 0.85 * 60} ${680 + (scrollProgress - 0.15) / 0.85 * 40} ${570 + (scrollProgress - 0.15) / 0.85 * 40} ${750 + (scrollProgress - 0.15) / 0.85 * 50}`}
+                  stroke="white"
+                  strokeWidth={1.5 + (scrollProgress - 0.15) / 0.85}
                   fill="none"
-                  stroke="white" 
-                  strokeWidth={1.5 + (scrollProgress - 0.15) / 0.85 * 1.5}
-                  opacity={Math.min(0.4, (scrollProgress - 0.15) / 0.85 * 0.8)}
-                  transform={`rotate(40 580 750)`}
+                  opacity={Math.min(0.35, (scrollProgress - 0.15) / 0.85 * 0.7)}
+                  strokeLinecap="round"
                 />
               </>
             )}
             
-            {/* BUD - starts closed (0-0.25) */}
-            {scrollProgress < 0.3 && (
-              <ellipse 
-                cx="500" 
-                cy="500" 
-                rx={Math.max(15, 60 - scrollProgress / 0.3 * 50)} 
-                ry={Math.max(25, 100 - scrollProgress / 0.3 * 70)} 
-                fill="white" 
-                opacity={Math.max(0.4, 0.8 - scrollProgress / 0.3 * 0.5)}
-              />
+            {/* TIGHT BUD - starts very closed (0-0.2) */}
+            {scrollProgress < 0.2 && (
+              <>
+                {[0, 1, 2].map((i) => (
+                  <path
+                    key={`bud-sepal-${i}`}
+                    d={`M 500 ${450 - scrollProgress / 0.2 * 20} Q ${480 + Math.cos((i * 120 * Math.PI) / 180) * (1 - scrollProgress / 0.2) * 30} ${470} ${500 + Math.cos((i * 120 * Math.PI) / 180) * (1 - scrollProgress / 0.2) * 40} ${530}`}
+                    fill="white"
+                    opacity={0.6 + scrollProgress / 0.2 * 0.2}
+                  />
+                ))}
+              </>
             )}
             
-            {/* OUTER BUD SEPALS - emerge while bud closes (0.1-0.35) */}
-            {scrollProgress > 0.1 && scrollProgress < 0.35 && (
+            {/* CLOSED BUD - before unfurling (0.15-0.3) */}
+            {scrollProgress >= 0.2 && scrollProgress < 0.3 && (
               <>
-                {[0, 1, 2].map((i) => {
-                  const budProgress = Math.max(0, Math.min(1, (scrollProgress - 0.1) / 0.25));
+                {[0, 1, 2, 3].map((i) => {
+                  const budProgress = (scrollProgress - 0.2) / 0.1;
+                  const angle = (i * 90 * Math.PI) / 180;
                   return (
-                    <ellipse
-                      key={`sepal-${i}`}
-                      cx={500 + Math.cos((i * 120 * Math.PI) / 180) * budProgress * 40}
-                      cy={500 + Math.sin((i * 120 * Math.PI) / 180) * budProgress * 40}
-                      rx={15 + budProgress * 15}
-                      ry={40 + budProgress * 30}
+                    <path
+                      key={`closed-petal-${i}`}
+                      d={`M 500 ${450 - 20 - budProgress * 10} Q ${500 + Math.cos(angle) * (30 + budProgress * 10)} ${480 + Math.sin(angle) * (20 + budProgress * 5)} ${500 + Math.cos(angle) * (40 + budProgress * 15)} ${510 + Math.sin(angle) * 30}`}
                       fill="white"
-                      opacity={0.3 + budProgress * 0.2}
-                      transform={`rotate(${i * 120} 500 500)`}
+                      opacity={0.7 - budProgress * 0.2}
                     />
                   );
                 })}
               </>
             )}
             
-            {/* INNER PETALS - begin opening (0.25-0.55) */}
+            {/* INNER LAYER PETALS - start unfurling (0.25-0.5) */}
             {scrollProgress > 0.25 && (
               <>
                 {[0, 1, 2, 3, 4, 5].map((i) => {
-                  const petalProgress = Math.max(0, Math.min(1, (scrollProgress - 0.25) / 0.3));
-                  const angle = (i * 60 * Math.PI) / 180;
-                  const distance = petalProgress * 80;
+                  const petalProgress = Math.max(0, Math.min(1, (scrollProgress - 0.25) / 0.25));
+                  const angle = ((i * 60 + petalProgress * 10) * Math.PI) / 180;
+                  const distance = 20 + petalProgress * 40;
+                  const controlDistance = 40 + petalProgress * 60;
                   
                   return (
-                    <ellipse
+                    <path
                       key={`inner-petal-${i}`}
-                      cx={500 + Math.cos(angle) * distance}
-                      cy={500 + Math.sin(angle) * distance}
-                      rx={20 + petalProgress * 30}
-                      ry={50 + petalProgress * 40}
+                      d={`M 500 ${450 - 30} Q ${500 + Math.cos(angle) * controlDistance} ${480 + Math.sin(angle) * controlDistance} ${500 + Math.cos(angle) * distance} ${520 + Math.sin(angle) * distance}`}
                       fill="white"
-                      opacity={0.2 + petalProgress * 0.3}
-                      transform={`rotate(${i * 60} 500 500)`}
+                      opacity={0.3 + petalProgress * 0.25}
                     />
                   );
                 })}
               </>
             )}
             
-            {/* MIDDLE PETALS - unfold more (0.5-0.75) */}
-            {scrollProgress > 0.5 && (
-              <>
-                {[0, 1, 2, 3, 4, 5].map((i) => {
-                  const petalProgress = Math.max(0, Math.min(1, (scrollProgress - 0.5) / 0.25));
-                  const angle = (i * 60 * Math.PI) / 180 + (petalProgress * 30 * Math.PI) / 180;
-                  const distance = 80 + petalProgress * 60;
-                  
-                  return (
-                    <ellipse
-                      key={`middle-petal-${i}`}
-                      cx={500 + Math.cos(angle) * distance}
-                      cy={500 + Math.sin(angle) * distance}
-                      rx={30 + petalProgress * 35}
-                      ry={60 + petalProgress * 50}
-                      fill="white"
-                      opacity={0.15 + petalProgress * 0.25}
-                      transform={`rotate(${i * 60 + petalProgress * 30} 500 500)`}
-                    />
-                  );
-                })}
-              </>
-            )}
-            
-            {/* OUTER PETALS - bloom fully (0.65-1.0) */}
-            {scrollProgress > 0.65 && (
+            {/* MIDDLE LAYER PETALS - unfold more (0.45-0.75) */}
+            {scrollProgress > 0.45 && (
               <>
                 {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => {
-                  const petalProgress = Math.max(0, Math.min(1, (scrollProgress - 0.65) / 0.35));
-                  const angle = ((i * 45 + petalProgress * 22.5) * Math.PI) / 180;
-                  const distance = 140 + petalProgress * 80;
+                  const petalProgress = Math.max(0, Math.min(1, (scrollProgress - 0.45) / 0.3));
+                  const angle = ((i * 45 + petalProgress * 15) * Math.PI) / 180;
+                  const distance = 50 + petalProgress * 50;
+                  const controlDistance = 80 + petalProgress * 70;
                   
                   return (
-                    <ellipse
-                      key={`outer-petal-${i}`}
-                      cx={500 + Math.cos(angle) * distance}
-                      cy={500 + Math.sin(angle) * distance}
-                      rx={Math.max(20, 40 - petalProgress * 15)}
-                      ry={70 + petalProgress * 40}
+                    <path
+                      key={`middle-petal-${i}`}
+                      d={`M 500 ${420} Q ${500 + Math.cos(angle) * controlDistance} ${460 + Math.sin(angle) * controlDistance} ${500 + Math.cos(angle) * distance} ${500 + Math.sin(angle) * distance}`}
                       fill="white"
-                      opacity={Math.max(0.08, 0.2 - petalProgress * 0.1)}
-                      transform={`rotate(${angle * 180 / Math.PI} 500 500)`}
+                      opacity={0.2 + petalProgress * 0.25}
+                    />
+                  );
+                })}
+              </>
+            )}
+            
+            {/* OUTER LAYER PETALS - bloom fully (0.65-1.0) */}
+            {scrollProgress > 0.65 && (
+              <>
+                {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((i) => {
+                  const petalProgress = Math.max(0, Math.min(1, (scrollProgress - 0.65) / 0.35));
+                  const angle = ((i * 30 + petalProgress * 20) * Math.PI) / 180;
+                  const distance = 90 + petalProgress * 60;
+                  const controlDistance = 120 + petalProgress * 80;
+                  const petalWidth = 30 - petalProgress * 8;
+                  
+                  return (
+                    <path
+                      key={`outer-petal-${i}`}
+                      d={`M ${500 - petalWidth / 2} ${410} Q ${500 + Math.cos(angle) * controlDistance} ${440 + Math.sin(angle) * controlDistance} ${500 + Math.cos(angle) * distance} ${480 + Math.sin(angle) * distance}`}
+                      stroke="white"
+                      strokeWidth={2}
+                      fill="white"
+                      opacity={Math.max(0.08, 0.25 - petalProgress * 0.1)}
+                      transform={`rotate(${(angle * 180) / Math.PI} 500 500)`}
                     />
                   );
                 })}
@@ -187,12 +173,12 @@ export default function Landing() {
             
             {/* ROSE CENTER - grows with bloom (0.3+) */}
             {scrollProgress > 0.3 && (
-              <circle 
-                cx="500" 
-                cy="500" 
-                r={Math.max(20, 25 + (scrollProgress - 0.3) / 0.7 * 35)} 
-                fill="white" 
-                opacity={Math.min(0.6, 0.3 + (scrollProgress - 0.3) / 0.7 * 0.4)} 
+              <circle
+                cx="500"
+                cy="500"
+                r={Math.max(15, 20 + (scrollProgress - 0.3) / 0.7 * 35)}
+                fill="white"
+                opacity={Math.min(0.65, 0.35 + (scrollProgress - 0.3) / 0.7 * 0.4)}
               />
             )}
           </svg>
