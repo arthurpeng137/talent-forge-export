@@ -38,112 +38,163 @@ export default function Landing() {
           }}
         />
         
-        {/* Smooth blooming flower animation */}
+        {/* Dynamic blooming rose animation */}
         <div className="absolute inset-0 flex items-center justify-center">
           <svg viewBox="0 0 1000 1000" className="w-full h-full">
-            {/* Center of flower */}
-            <circle cx="500" cy="500" r={30 + scrollProgress * 20} fill="white" opacity={0.3 + scrollProgress * 0.3} />
-            
-            {/* Petal 1 - top */}
-            <ellipse 
-              cx="500" 
-              cy={300 - scrollProgress * 80} 
-              rx={40 + scrollProgress * 40} 
-              ry={60 + scrollProgress * 60} 
-              fill="white" 
-              opacity={0.2 + scrollProgress * 0.4}
-              transform={`rotate(0 500 500)`}
-            />
-            
-            {/* Petal 2 - top-right */}
-            <ellipse 
-              cx={657 - scrollProgress * 50} 
-              cy={343 - scrollProgress * 50} 
-              rx={40 + scrollProgress * 40} 
-              ry={60 + scrollProgress * 60} 
-              fill="white" 
-              opacity={0.2 + scrollProgress * 0.4}
-              transform={`rotate(60 500 500)`}
-            />
-            
-            {/* Petal 3 - bottom-right */}
-            <ellipse 
-              cx={657 - scrollProgress * 50} 
-              cy={657 + scrollProgress * 50} 
-              rx={40 + scrollProgress * 40} 
-              ry={60 + scrollProgress * 60} 
-              fill="white" 
-              opacity={0.2 + scrollProgress * 0.4}
-              transform={`rotate(120 500 500)`}
-            />
-            
-            {/* Petal 4 - bottom */}
-            <ellipse 
-              cx="500" 
-              cy={700 + scrollProgress * 80} 
-              rx={40 + scrollProgress * 40} 
-              ry={60 + scrollProgress * 60} 
-              fill="white" 
-              opacity={0.2 + scrollProgress * 0.4}
-              transform={`rotate(180 500 500)`}
-            />
-            
-            {/* Petal 5 - bottom-left */}
-            <ellipse 
-              cx={343 + scrollProgress * 50} 
-              cy={657 + scrollProgress * 50} 
-              rx={40 + scrollProgress * 40} 
-              ry={60 + scrollProgress * 60} 
-              fill="white" 
-              opacity={0.2 + scrollProgress * 0.4}
-              transform={`rotate(240 500 500)`}
-            />
-            
-            {/* Petal 6 - top-left */}
-            <ellipse 
-              cx={343 + scrollProgress * 50} 
-              cy={343 - scrollProgress * 50} 
-              rx={40 + scrollProgress * 40} 
-              ry={60 + scrollProgress * 60} 
-              fill="white" 
-              opacity={0.2 + scrollProgress * 0.4}
-              transform={`rotate(300 500 500)`}
-            />
-            
-            {/* Stem */}
+            {/* STEM - grows from scroll 0 */}
             <line 
               x1="500" 
-              y1={500 + (50 + scrollProgress * 100)} 
+              y1={Math.max(650, 500 - scrollProgress * 150)}
               x2="500" 
-              y2="900" 
+              y2="950" 
               stroke="white" 
-              strokeWidth={3 + scrollProgress * 2}
-              opacity={0.2 + scrollProgress * 0.3}
+              strokeWidth={Math.max(1, 2 + scrollProgress * 3)}
+              opacity={Math.min(0.5, scrollProgress * 2)}
             />
             
-            {/* Leaves */}
-            <ellipse 
-              cx={450 - scrollProgress * 30} 
-              cy={650 + scrollProgress * 50} 
-              rx={25 + scrollProgress * 25} 
-              ry={50 + scrollProgress * 40} 
-              fill="none"
-              stroke="white" 
-              strokeWidth={2 + scrollProgress * 1}
-              opacity={0.15 + scrollProgress * 0.2}
-              transform={`rotate(-30 450 700)`}
-            />
-            <ellipse 
-              cx={550 + scrollProgress * 30} 
-              cy={650 + scrollProgress * 50} 
-              rx={25 + scrollProgress * 25} 
-              ry={50 + scrollProgress * 40} 
-              fill="none"
-              stroke="white" 
-              strokeWidth={2 + scrollProgress * 1}
-              opacity={0.15 + scrollProgress * 0.2}
-              transform={`rotate(30 550 700)`}
-            />
+            {/* LEAVES - appear after stem grows (0.15+) */}
+            {scrollProgress > 0.15 && (
+              <>
+                <ellipse 
+                  cx={420 - (scrollProgress - 0.15) / 0.85 * 50} 
+                  cy={700 + (scrollProgress - 0.15) / 0.85 * 50} 
+                  rx={Math.max(5, (scrollProgress - 0.15) / 0.85 * 40)} 
+                  ry={Math.max(10, (scrollProgress - 0.15) / 0.85 * 70)} 
+                  fill="none"
+                  stroke="white" 
+                  strokeWidth={1.5 + (scrollProgress - 0.15) / 0.85 * 1.5}
+                  opacity={Math.min(0.4, (scrollProgress - 0.15) / 0.85 * 0.8)}
+                  transform={`rotate(-40 420 750)`}
+                />
+                <ellipse 
+                  cx={580 + (scrollProgress - 0.15) / 0.85 * 50} 
+                  cy={700 + (scrollProgress - 0.15) / 0.85 * 50} 
+                  rx={Math.max(5, (scrollProgress - 0.15) / 0.85 * 40)} 
+                  ry={Math.max(10, (scrollProgress - 0.15) / 0.85 * 70)} 
+                  fill="none"
+                  stroke="white" 
+                  strokeWidth={1.5 + (scrollProgress - 0.15) / 0.85 * 1.5}
+                  opacity={Math.min(0.4, (scrollProgress - 0.15) / 0.85 * 0.8)}
+                  transform={`rotate(40 580 750)`}
+                />
+              </>
+            )}
+            
+            {/* BUD - starts closed (0-0.25) */}
+            {scrollProgress < 0.3 && (
+              <ellipse 
+                cx="500" 
+                cy="500" 
+                rx={Math.max(15, 60 - scrollProgress / 0.3 * 50)} 
+                ry={Math.max(25, 100 - scrollProgress / 0.3 * 70)} 
+                fill="white" 
+                opacity={Math.max(0.4, 0.8 - scrollProgress / 0.3 * 0.5)}
+              />
+            )}
+            
+            {/* OUTER BUD SEPALS - emerge while bud closes (0.1-0.35) */}
+            {scrollProgress > 0.1 && scrollProgress < 0.35 && (
+              <>
+                {[0, 1, 2].map((i) => {
+                  const budProgress = Math.max(0, Math.min(1, (scrollProgress - 0.1) / 0.25));
+                  return (
+                    <ellipse
+                      key={`sepal-${i}`}
+                      cx={500 + Math.cos((i * 120 * Math.PI) / 180) * budProgress * 40}
+                      cy={500 + Math.sin((i * 120 * Math.PI) / 180) * budProgress * 40}
+                      rx={15 + budProgress * 15}
+                      ry={40 + budProgress * 30}
+                      fill="white"
+                      opacity={0.3 + budProgress * 0.2}
+                      transform={`rotate(${i * 120} 500 500)`}
+                    />
+                  );
+                })}
+              </>
+            )}
+            
+            {/* INNER PETALS - begin opening (0.25-0.55) */}
+            {scrollProgress > 0.25 && (
+              <>
+                {[0, 1, 2, 3, 4, 5].map((i) => {
+                  const petalProgress = Math.max(0, Math.min(1, (scrollProgress - 0.25) / 0.3));
+                  const angle = (i * 60 * Math.PI) / 180;
+                  const distance = petalProgress * 80;
+                  
+                  return (
+                    <ellipse
+                      key={`inner-petal-${i}`}
+                      cx={500 + Math.cos(angle) * distance}
+                      cy={500 + Math.sin(angle) * distance}
+                      rx={20 + petalProgress * 30}
+                      ry={50 + petalProgress * 40}
+                      fill="white"
+                      opacity={0.2 + petalProgress * 0.3}
+                      transform={`rotate(${i * 60} 500 500)`}
+                    />
+                  );
+                })}
+              </>
+            )}
+            
+            {/* MIDDLE PETALS - unfold more (0.5-0.75) */}
+            {scrollProgress > 0.5 && (
+              <>
+                {[0, 1, 2, 3, 4, 5].map((i) => {
+                  const petalProgress = Math.max(0, Math.min(1, (scrollProgress - 0.5) / 0.25));
+                  const angle = (i * 60 * Math.PI) / 180 + (petalProgress * 30 * Math.PI) / 180;
+                  const distance = 80 + petalProgress * 60;
+                  
+                  return (
+                    <ellipse
+                      key={`middle-petal-${i}`}
+                      cx={500 + Math.cos(angle) * distance}
+                      cy={500 + Math.sin(angle) * distance}
+                      rx={30 + petalProgress * 35}
+                      ry={60 + petalProgress * 50}
+                      fill="white"
+                      opacity={0.15 + petalProgress * 0.25}
+                      transform={`rotate(${i * 60 + petalProgress * 30} 500 500)`}
+                    />
+                  );
+                })}
+              </>
+            )}
+            
+            {/* OUTER PETALS - bloom fully (0.65-1.0) */}
+            {scrollProgress > 0.65 && (
+              <>
+                {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => {
+                  const petalProgress = Math.max(0, Math.min(1, (scrollProgress - 0.65) / 0.35));
+                  const angle = ((i * 45 + petalProgress * 22.5) * Math.PI) / 180;
+                  const distance = 140 + petalProgress * 80;
+                  
+                  return (
+                    <ellipse
+                      key={`outer-petal-${i}`}
+                      cx={500 + Math.cos(angle) * distance}
+                      cy={500 + Math.sin(angle) * distance}
+                      rx={Math.max(20, 40 - petalProgress * 15)}
+                      ry={70 + petalProgress * 40}
+                      fill="white"
+                      opacity={Math.max(0.08, 0.2 - petalProgress * 0.1)}
+                      transform={`rotate(${angle * 180 / Math.PI} 500 500)`}
+                    />
+                  );
+                })}
+              </>
+            )}
+            
+            {/* ROSE CENTER - grows with bloom (0.3+) */}
+            {scrollProgress > 0.3 && (
+              <circle 
+                cx="500" 
+                cy="500" 
+                r={Math.max(20, 25 + (scrollProgress - 0.3) / 0.7 * 35)} 
+                fill="white" 
+                opacity={Math.min(0.6, 0.3 + (scrollProgress - 0.3) / 0.7 * 0.4)} 
+              />
+            )}
           </svg>
         </div>
 
