@@ -38,78 +38,68 @@ export default function Landing() {
           }}
         />
         
-        {/* Stage 1: Humble beginning (0-35% scroll) */}
+        {/* Stage 1: Brain forming (0-35% scroll) */}
         <div 
           className="absolute inset-0 opacity-0 transition-opacity duration-500"
           style={{ opacity: Math.max(0, Math.min(1, scrollProgress / 0.05, 1 - Math.max(0, (scrollProgress - 0.3) / 0.05))) }}
         >
           <svg viewBox="0 0 1000 1000" className="w-full h-full">
-            {/* Simple house outline */}
-            <rect x="300" y="400" width="400" height="300" fill="none" stroke="white" strokeWidth="8" opacity="0.3" />
-            <polygon points="300,400 500,250 700,400" fill="none" stroke="white" strokeWidth="8" opacity="0.3" />
-            {/* Door */}
-            <rect x="450" y="500" width="100" height="200" fill="none" stroke="white" strokeWidth="6" opacity="0.3" />
-            {/* Person - young, humble */}
-            <circle cx="500" cy="300" r="30" fill="white" opacity="0.4" />
-            <rect x="480" y="335" width="40" height="80" fill="white" opacity="0.3" />
-            <text x="500" y="700" fontSize="48" fill="white" opacity="0.5" textAnchor="middle" fontWeight="bold">Starting Point</text>
+            {/* Simple small brain outline */}
+            <circle cx="500" cy="500" r="80" fill="none" stroke="white" strokeWidth="6" opacity="0.4" />
+            <path d="M 420 500 Q 420 450 500 450 Q 580 450 580 500" fill="none" stroke="white" strokeWidth="5" opacity="0.3" />
+            <path d="M 420 500 Q 420 550 500 550 Q 580 550 580 500" fill="none" stroke="white" strokeWidth="5" opacity="0.3" />
           </svg>
         </div>
 
-        {/* Stage 2: Learning phase (20-60% scroll) */}
+        {/* Stage 2: Brain growing (20-60% scroll) */}
         <div 
           className="absolute inset-0 opacity-0 transition-opacity duration-500"
           style={{ opacity: Math.max(0, Math.min(1, (scrollProgress - 0.2) / 0.05, 1 - Math.max(0, (scrollProgress - 0.55) / 0.05))) }}
         >
           <svg viewBox="0 0 1000 1000" className="w-full h-full">
-            {/* Building/institution */}
-            <rect x="200" y="300" width="600" height="500" fill="none" stroke="white" strokeWidth="8" opacity="0.4" />
-            {/* Multiple windows */}
-            {[0, 1, 2, 3, 4].map(col => [0, 1, 2].map(row => (
-              <rect key={`${col}-${row}`} x={220 + col * 140} y={320 + row * 120} width="60" height="60" fill="white" opacity="0.3" />
-            )))}
-            {/* Person studying */}
-            <circle cx="400" cy="280" r="35" fill="white" opacity="0.5" />
-            <rect x="375" y="320" width="50" height="100" fill="white" opacity="0.4" />
-            {/* Books/learning materials */}
-            <rect x="450" y="280" width="30" height="80" fill="white" opacity="0.3" />
-            <text x="500" y="900" fontSize="48" fill="white" opacity="0.6" textAnchor="middle" fontWeight="bold">Learning & Growing</text>
+            {/* Growing brain with more folds */}
+            <circle cx="500" cy="500" r="100" fill="none" stroke="white" strokeWidth="7" opacity="0.45" />
+            <path d="M 400 500 Q 400 430 500 430 Q 600 430 600 500" fill="none" stroke="white" strokeWidth="6" opacity="0.35" />
+            <path d="M 400 500 Q 400 570 500 570 Q 600 570 600 500" fill="none" stroke="white" strokeWidth="6" opacity="0.35" />
+            <path d="M 440 480 Q 440 450 500 450 Q 560 450 560 480" fill="none" stroke="white" strokeWidth="5" opacity="0.25" />
+            <path d="M 440 520 Q 440 550 500 550 Q 560 550 560 520" fill="none" stroke="white" strokeWidth="5" opacity="0.25" />
           </svg>
         </div>
 
-        {/* Stage 3: Gaining experience (45-80% scroll) */}
+        {/* Stage 3: Brain advanced (45-80% scroll) */}
         <div 
           className="absolute inset-0 opacity-0 transition-opacity duration-500"
           style={{ opacity: Math.max(0, Math.min(1, (scrollProgress - 0.45) / 0.05, 1 - Math.max(0, (scrollProgress - 0.75) / 0.05))) }}
         >
           <svg viewBox="0 0 1000 1000" className="w-full h-full">
-            {/* Modern office building */}
-            <rect x="150" y="250" width="700" height="550" fill="none" stroke="white" strokeWidth="10" opacity="0.5" />
-            {/* Multiple floors */}
-            {[0, 1, 2, 3, 4].map(floor => (
-              <line key={`floor-${floor}`} x1="150" y1={320 + floor * 110} x2="850" y2={320 + floor * 110} stroke="white" strokeWidth="4" opacity="0.3" />
-            ))}
-            {/* Windows lit up */}
-            {[0, 1, 2, 3, 4, 5].map(col => [0, 1, 2, 3, 4].map(row => (
-              <rect key={`window-${col}-${row}`} x={170 + col * 110} y={270 + row * 100} width="50" height="50" fill="white" opacity="0.4" />
-            )))}
-            <text x="500" y="900" fontSize="48" fill="white" opacity="0.7" textAnchor="middle" fontWeight="bold">Professional Journey</text>
+            {/* Advanced brain with complex neural patterns */}
+            <circle cx="500" cy="500" r="120" fill="none" stroke="white" strokeWidth="8" opacity="0.5" />
+            <path d="M 380 500 Q 380 400 500 400 Q 620 400 620 500" fill="none" stroke="white" strokeWidth="7" opacity="0.4" />
+            <path d="M 380 500 Q 380 600 500 600 Q 620 600 620 500" fill="none" stroke="white" strokeWidth="7" opacity="0.4" />
+            <path d="M 420 470 Q 420 420 500 420 Q 580 420 580 470" fill="none" stroke="white" strokeWidth="6" opacity="0.3" />
+            <path d="M 420 530 Q 420 580 500 580 Q 580 580 580 530" fill="none" stroke="white" strokeWidth="6" opacity="0.3" />
+            <path d="M 450 480 Q 450 440 500 440 Q 550 440 550 480" fill="none" stroke="white" strokeWidth="5" opacity="0.25" />
+            <path d="M 450 520 Q 450 560 500 560 Q 550 560 550 520" fill="none" stroke="white" strokeWidth="5" opacity="0.25" />
           </svg>
         </div>
 
-        {/* Stage 4: Success (65-100% scroll) */}
+        {/* Stage 4: Brain mastery (65-100% scroll) */}
         <div 
           className="absolute inset-0 opacity-0 transition-opacity duration-500"
           style={{ opacity: Math.max(0, Math.min(1, (scrollProgress - 0.65) / 0.05)) }}
         >
           <svg viewBox="0 0 1000 1000" className="w-full h-full">
-            {/* Skyscraper */}
-            <rect x="100" y="150" width="800" height="650" fill="none" stroke="white" strokeWidth="12" opacity="0.6" />
-            {/* Many lit windows */}
-            {[0, 1, 2, 3, 4, 5, 6].map(col => [0, 1, 2, 3, 4, 5].map(row => (
-              <rect key={`skyrise-${col}-${row}`} x={120 + col * 110} y={170 + row * 100} width="60" height="60" fill="white" opacity="0.5" />
-            )))}
-            <text x="500" y="900" fontSize="48" fill="white" opacity="0.8" textAnchor="middle" fontWeight="bold">Employed & Thriving</text>
+            {/* Fully developed brain with radiant energy */}
+            <circle cx="500" cy="500" r="140" fill="none" stroke="white" strokeWidth="9" opacity="0.6" />
+            <path d="M 360 500 Q 360 360 500 360 Q 640 360 640 500" fill="none" stroke="white" strokeWidth="8" opacity="0.45" />
+            <path d="M 360 500 Q 360 640 500 640 Q 640 640 640 500" fill="none" stroke="white" strokeWidth="8" opacity="0.45" />
+            <path d="M 410 460 Q 410 390 500 390 Q 590 390 590 460" fill="none" stroke="white" strokeWidth="7" opacity="0.35" />
+            <path d="M 410 540 Q 410 610 500 610 Q 590 610 590 540" fill="none" stroke="white" strokeWidth="7" opacity="0.35" />
+            <path d="M 450 475 Q 450 415 500 415 Q 550 415 550 475" fill="none" stroke="white" strokeWidth="6" opacity="0.3" />
+            <path d="M 450 525 Q 450 585 500 585 Q 550 585 550 525" fill="none" stroke="white" strokeWidth="6" opacity="0.3" />
+            {/* Energy rings around brain */}
+            <circle cx="500" cy="500" r="155" fill="none" stroke="white" strokeWidth="2" opacity="0.25" />
+            <circle cx="500" cy="500" r="170" fill="none" stroke="white" strokeWidth="2" opacity="0.15" />
           </svg>
         </div>
 
@@ -153,12 +143,12 @@ export default function Landing() {
           {/* Main Heading */}
           <h1 className="font-display font-bold text-6xl md:text-8xl tracking-tight leading-[1.05] mb-8 text-white animate-in fade-in slide-in-from-bottom-8 duration-1000 delay-100">
             <span className="block mb-2">Bridge the gap between</span>
-            <span className="text-white/90">training and execution.</span>
+            <span className="text-white/90"><i>training</i> and <i>execution.</i></span>
           </h1>
           
           {/* Subheading */}
           <p className="text-xl md:text-2xl text-white/80 max-w-3xl mx-auto mb-12 leading-relaxed font-light animate-in fade-in slide-in-from-bottom-8 duration-1000 delay-200">
-            Stop waiting passively. <span className="font-semibold text-white">Execute</span> connects you with real institutional work during your training, so you graduate with verifiable experience.
+            Stop waiting passively. <span className="font-semibold text-white italic">Execute</span> connects you with <span className="font-semibold text-white">real institutional work</span> during your <i>training</i>, so you graduate with verifiable experience.
           </p>
           
           {/* CTA Buttons */}
