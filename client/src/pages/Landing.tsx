@@ -74,16 +74,14 @@ export default function Landing() {
             
             {/* TIGHT BUD - starts very closed (0-0.2) */}
             {scrollProgress < 0.2 && (
-              <>
-                {[0, 1, 2].map((i) => (
-                  <path
-                    key={`bud-sepal-${i}`}
-                    d={`M 500 ${450 - scrollProgress / 0.2 * 20} Q ${480 + Math.cos((i * 120 * Math.PI) / 180) * (1 - scrollProgress / 0.2) * 30} ${470} ${500 + Math.cos((i * 120 * Math.PI) / 180) * (1 - scrollProgress / 0.2) * 40} ${530}`}
-                    fill="white"
-                    opacity={0.6 + scrollProgress / 0.2 * 0.2}
-                  />
-                ))}
-              </>
+              <ellipse
+                cx="500"
+                cy="480"
+                rx={Math.max(12, 25 - scrollProgress / 0.2 * 10)}
+                ry={Math.max(20, 40 - scrollProgress / 0.2 * 15)}
+                fill="white"
+                opacity={0.7 - scrollProgress / 0.2 * 0.1}
+              />
             )}
             
             {/* CLOSED BUD - before unfurling (0.15-0.3) */}
