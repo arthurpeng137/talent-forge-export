@@ -38,68 +38,112 @@ export default function Landing() {
           }}
         />
         
-        {/* Stage 1: Brain forming (0-35% scroll) */}
-        <div 
-          className="absolute inset-0 opacity-0 transition-opacity duration-500"
-          style={{ opacity: Math.max(0, Math.min(1, scrollProgress / 0.05, 1 - Math.max(0, (scrollProgress - 0.3) / 0.05))) }}
-        >
+        {/* Smooth blooming flower animation */}
+        <div className="absolute inset-0 flex items-center justify-center">
           <svg viewBox="0 0 1000 1000" className="w-full h-full">
-            {/* Simple small brain outline */}
-            <circle cx="500" cy="500" r="80" fill="none" stroke="white" strokeWidth="6" opacity="0.4" />
-            <path d="M 420 500 Q 420 450 500 450 Q 580 450 580 500" fill="none" stroke="white" strokeWidth="5" opacity="0.3" />
-            <path d="M 420 500 Q 420 550 500 550 Q 580 550 580 500" fill="none" stroke="white" strokeWidth="5" opacity="0.3" />
-          </svg>
-        </div>
-
-        {/* Stage 2: Brain growing (20-60% scroll) */}
-        <div 
-          className="absolute inset-0 opacity-0 transition-opacity duration-500"
-          style={{ opacity: Math.max(0, Math.min(1, (scrollProgress - 0.2) / 0.05, 1 - Math.max(0, (scrollProgress - 0.55) / 0.05))) }}
-        >
-          <svg viewBox="0 0 1000 1000" className="w-full h-full">
-            {/* Growing brain with more folds */}
-            <circle cx="500" cy="500" r="100" fill="none" stroke="white" strokeWidth="7" opacity="0.45" />
-            <path d="M 400 500 Q 400 430 500 430 Q 600 430 600 500" fill="none" stroke="white" strokeWidth="6" opacity="0.35" />
-            <path d="M 400 500 Q 400 570 500 570 Q 600 570 600 500" fill="none" stroke="white" strokeWidth="6" opacity="0.35" />
-            <path d="M 440 480 Q 440 450 500 450 Q 560 450 560 480" fill="none" stroke="white" strokeWidth="5" opacity="0.25" />
-            <path d="M 440 520 Q 440 550 500 550 Q 560 550 560 520" fill="none" stroke="white" strokeWidth="5" opacity="0.25" />
-          </svg>
-        </div>
-
-        {/* Stage 3: Brain advanced (45-80% scroll) */}
-        <div 
-          className="absolute inset-0 opacity-0 transition-opacity duration-500"
-          style={{ opacity: Math.max(0, Math.min(1, (scrollProgress - 0.45) / 0.05, 1 - Math.max(0, (scrollProgress - 0.75) / 0.05))) }}
-        >
-          <svg viewBox="0 0 1000 1000" className="w-full h-full">
-            {/* Advanced brain with complex neural patterns */}
-            <circle cx="500" cy="500" r="120" fill="none" stroke="white" strokeWidth="8" opacity="0.5" />
-            <path d="M 380 500 Q 380 400 500 400 Q 620 400 620 500" fill="none" stroke="white" strokeWidth="7" opacity="0.4" />
-            <path d="M 380 500 Q 380 600 500 600 Q 620 600 620 500" fill="none" stroke="white" strokeWidth="7" opacity="0.4" />
-            <path d="M 420 470 Q 420 420 500 420 Q 580 420 580 470" fill="none" stroke="white" strokeWidth="6" opacity="0.3" />
-            <path d="M 420 530 Q 420 580 500 580 Q 580 580 580 530" fill="none" stroke="white" strokeWidth="6" opacity="0.3" />
-            <path d="M 450 480 Q 450 440 500 440 Q 550 440 550 480" fill="none" stroke="white" strokeWidth="5" opacity="0.25" />
-            <path d="M 450 520 Q 450 560 500 560 Q 550 560 550 520" fill="none" stroke="white" strokeWidth="5" opacity="0.25" />
-          </svg>
-        </div>
-
-        {/* Stage 4: Brain mastery (65-100% scroll) */}
-        <div 
-          className="absolute inset-0 opacity-0 transition-opacity duration-500"
-          style={{ opacity: Math.max(0, Math.min(1, (scrollProgress - 0.65) / 0.05)) }}
-        >
-          <svg viewBox="0 0 1000 1000" className="w-full h-full">
-            {/* Fully developed brain with radiant energy */}
-            <circle cx="500" cy="500" r="140" fill="none" stroke="white" strokeWidth="9" opacity="0.6" />
-            <path d="M 360 500 Q 360 360 500 360 Q 640 360 640 500" fill="none" stroke="white" strokeWidth="8" opacity="0.45" />
-            <path d="M 360 500 Q 360 640 500 640 Q 640 640 640 500" fill="none" stroke="white" strokeWidth="8" opacity="0.45" />
-            <path d="M 410 460 Q 410 390 500 390 Q 590 390 590 460" fill="none" stroke="white" strokeWidth="7" opacity="0.35" />
-            <path d="M 410 540 Q 410 610 500 610 Q 590 610 590 540" fill="none" stroke="white" strokeWidth="7" opacity="0.35" />
-            <path d="M 450 475 Q 450 415 500 415 Q 550 415 550 475" fill="none" stroke="white" strokeWidth="6" opacity="0.3" />
-            <path d="M 450 525 Q 450 585 500 585 Q 550 585 550 525" fill="none" stroke="white" strokeWidth="6" opacity="0.3" />
-            {/* Energy rings around brain */}
-            <circle cx="500" cy="500" r="155" fill="none" stroke="white" strokeWidth="2" opacity="0.25" />
-            <circle cx="500" cy="500" r="170" fill="none" stroke="white" strokeWidth="2" opacity="0.15" />
+            {/* Center of flower */}
+            <circle cx="500" cy="500" r={30 + scrollProgress * 20} fill="white" opacity={0.3 + scrollProgress * 0.3} />
+            
+            {/* Petal 1 - top */}
+            <ellipse 
+              cx="500" 
+              cy={300 - scrollProgress * 80} 
+              rx={40 + scrollProgress * 40} 
+              ry={60 + scrollProgress * 60} 
+              fill="white" 
+              opacity={0.2 + scrollProgress * 0.4}
+              transform={`rotate(0 500 500)`}
+            />
+            
+            {/* Petal 2 - top-right */}
+            <ellipse 
+              cx={657 - scrollProgress * 50} 
+              cy={343 - scrollProgress * 50} 
+              rx={40 + scrollProgress * 40} 
+              ry={60 + scrollProgress * 60} 
+              fill="white" 
+              opacity={0.2 + scrollProgress * 0.4}
+              transform={`rotate(60 500 500)`}
+            />
+            
+            {/* Petal 3 - bottom-right */}
+            <ellipse 
+              cx={657 - scrollProgress * 50} 
+              cy={657 + scrollProgress * 50} 
+              rx={40 + scrollProgress * 40} 
+              ry={60 + scrollProgress * 60} 
+              fill="white" 
+              opacity={0.2 + scrollProgress * 0.4}
+              transform={`rotate(120 500 500)`}
+            />
+            
+            {/* Petal 4 - bottom */}
+            <ellipse 
+              cx="500" 
+              cy={700 + scrollProgress * 80} 
+              rx={40 + scrollProgress * 40} 
+              ry={60 + scrollProgress * 60} 
+              fill="white" 
+              opacity={0.2 + scrollProgress * 0.4}
+              transform={`rotate(180 500 500)`}
+            />
+            
+            {/* Petal 5 - bottom-left */}
+            <ellipse 
+              cx={343 + scrollProgress * 50} 
+              cy={657 + scrollProgress * 50} 
+              rx={40 + scrollProgress * 40} 
+              ry={60 + scrollProgress * 60} 
+              fill="white" 
+              opacity={0.2 + scrollProgress * 0.4}
+              transform={`rotate(240 500 500)`}
+            />
+            
+            {/* Petal 6 - top-left */}
+            <ellipse 
+              cx={343 + scrollProgress * 50} 
+              cy={343 - scrollProgress * 50} 
+              rx={40 + scrollProgress * 40} 
+              ry={60 + scrollProgress * 60} 
+              fill="white" 
+              opacity={0.2 + scrollProgress * 0.4}
+              transform={`rotate(300 500 500)`}
+            />
+            
+            {/* Stem */}
+            <line 
+              x1="500" 
+              y1={500 + (50 + scrollProgress * 100)} 
+              x2="500" 
+              y2="900" 
+              stroke="white" 
+              strokeWidth={3 + scrollProgress * 2}
+              opacity={0.2 + scrollProgress * 0.3}
+            />
+            
+            {/* Leaves */}
+            <ellipse 
+              cx={450 - scrollProgress * 30} 
+              cy={650 + scrollProgress * 50} 
+              rx={25 + scrollProgress * 25} 
+              ry={50 + scrollProgress * 40} 
+              fill="none"
+              stroke="white" 
+              strokeWidth={2 + scrollProgress * 1}
+              opacity={0.15 + scrollProgress * 0.2}
+              transform={`rotate(-30 450 700)`}
+            />
+            <ellipse 
+              cx={550 + scrollProgress * 30} 
+              cy={650 + scrollProgress * 50} 
+              rx={25 + scrollProgress * 25} 
+              ry={50 + scrollProgress * 40} 
+              fill="none"
+              stroke="white" 
+              strokeWidth={2 + scrollProgress * 1}
+              opacity={0.15 + scrollProgress * 0.2}
+              transform={`rotate(30 550 700)`}
+            />
           </svg>
         </div>
 
