@@ -32,9 +32,9 @@ export default function Landing() {
           className="absolute inset-0 transition-all duration-300"
           style={{
             background: `linear-gradient(135deg, 
-              hsl(${220 + scrollProgress * 40}, 80%, ${25 - scrollProgress * 10}%) 0%,
-              hsl(${240 + scrollProgress * 30}, 70%, ${20 - scrollProgress * 8}%) 50%,
-              hsl(${260 + scrollProgress * 20}, 60%, ${15 - scrollProgress * 5}%) 100%)`
+              hsl(${220 + scrollProgress * 40}, 30%, ${10 - scrollProgress * 5}%) 0%,
+              hsl(${240 + scrollProgress * 30}, 25%, ${8 - scrollProgress * 4}%) 50%,
+              hsl(${260 + scrollProgress * 20}, 20%, ${6 - scrollProgress * 3}%) 100%)`
           }}
         />
         
